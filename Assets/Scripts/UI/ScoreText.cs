@@ -19,6 +19,8 @@ public class ScoreText : MonoBehaviour
 
     void Update()
     {
-        timeLabel.text = SaveData.FormatTime(Time.timeSinceLevelLoad);
+        // SetText with numbers instead of a new string every frame
+        float t = Time.timeSinceLevelLoad;
+        timeLabel.SetText("{0}:{1:00.0}", (int)(t / 60), t % 60);
     }
 }
